@@ -355,9 +355,12 @@ fn sender_thread_main(
                         jitter_exceed_count += 1;
                     }
 
-                    // Log burst with significant jitter
+                    // Log burst with significant jitter. Debug only: in live mode
+                    // packets leave as soon as they are captured, so irregular
+                    // intervals are normal (the receiver buffers them) and this
+                    // fired tens of times per second. TIMING STATS keeps a summary.
                     if abs_jitter > 2.0 * burst_size as f64 {
-                        tracing::warn!(
+                        tracing::debug!(
                             "JITTER burst#{}: interval={:.3}ms target={:.3}ms jitter={:+.3}ms",
                             packet_count / burst_size as u64, interval_ms, target_ms, jitter_ms
                         );
